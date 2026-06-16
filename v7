@@ -1,0 +1,217 @@
+# class cal:
+#     def __init__(self):
+#         self.count=0
+#     def increment(self):
+#         self.count+=1
+#         return self.count
+# cal1=cal()
+# cal2=cal() 
+# print(cal1.increment())
+# print(cal1.increment())
+
+# import math
+
+# class circle:
+#     def __init__(self,radius):
+#         self.__radius=radius
+#     def get_radius(self):
+#         return self.__radius
+#     def set_radius(self,radius):
+#         self.__radius=radius
+#     def area(self):
+#         return (self.__radius**2)*math.pi
+#     def length(self):
+#         return (self.__radius*2*math.pi)
+
+# c=circle(0)
+# c.set_radius(7)
+# print(c.area())      
+# c.set_radius(10)
+# print(c.length())
+
+
+
+# class student:
+#     def __init__(self,name,math,computer):
+#         self.__name=name
+#         self.__math=math
+#         self.__computer=computer
+#     def get_name(self):
+#         return self.__name
+#     def get_avg(self):
+#         return (self.__math+self.__computer)/2
+#     def set_math(self,math):
+#         self.__math=math
+#     def set_computer(self,computer):
+#         self.__computer=computer
+# s=student("홍길동", 95, 89)
+# print(s.get_name(), s.get_avg())
+# s.set_math(99)
+# s.set_computer(97)
+# print(s.get_name(), s.get_avg())
+
+
+
+# class Book:
+#     def __init__(self,title,author,available=True):
+#         self.title=title
+#         self.author=author
+#         self.available=available
+#     def return_book(self):
+#         self.available=True
+#         return "반납되었습니다"
+#     def dlsplay_info(self):
+#         return f"{self.title}\n, {self.author}\n, {self.available}\n"
+#     def borrow(self):
+#         if self.available==True:
+#             self.available=False
+#             return "대출되었습니다."
+#         else:
+#             return "대출불가: 이미 대출된 책입니다."
+# book1=Book("파이썬101", "홍길동")
+# print(book1.dlsplay_info())
+# print(book1.borrow())
+# print(book1.borrow())
+# print(book1.return_book())
+# print(book1.dlsplay_info())
+
+
+
+# class book:
+#     def __init__(self,title,author):
+#         self.title=title
+#         self.author=author
+#     def get_details(self):
+#         print(f"{self.title}, {self.author}")
+# class ebook(book):
+#     def __init__(self, title, author, file_size):
+#         super().__init__(title, author)
+#         self.file_size=file_size
+#     def get_details(self):
+#         print(f"{self.title}, {self.author}, {self.file_size}")
+# class printedbook(book):
+#     def __init__(self, title, author, pages):
+#         super().__init__(title, author)
+#         self.pages=pages
+#     def get_details(self):
+#         print(f"{self.title}, {self.author}, {self.pages}")
+# eb=ebook("홍길동", "파이썬101", 777)
+# pb=printedbook("홍길동", "파이썬101", 6974)
+# eb.get_details()
+# pb.get_details()
+
+
+
+# import math
+
+# class shape:
+#     def __init__(self):
+#         pass
+#     def area(self):
+#         print("area is not defined.")
+# class rectange(shape):
+#     def __init__(self, width, height):
+#         super().__init__()
+#         self.width=width
+#         self.height=height
+#     def area(self):
+#         return self.height*self.width
+# class circle(shape):
+#     def __init__(self, radius):
+#         super().__init__()    
+#         self.radius=radius
+#     def area(self):
+#         return self.radius**2*math.pi          
+
+
+
+# from abc import ABC, abstractmethod
+# class transport(ABC):
+#     @abstractmethod
+#     def calulate_item(self,distane):
+#         pass
+# class car(transport):
+#     def __init__(self, distance, speed):
+#         super().__init__()
+#         self.distance=distance
+#         self.speed=speed
+#     def calulate_item(self):
+#         return self.distance/self.speed
+# class bicycle(transport):
+#     def __init__(self, distance, speed):
+#         super().__init__()       
+#         self.distance=distance
+#         self.speed=speed
+#     def calulate_item(self):
+#         return self.distance/self.speed
+    
+
+    
+# class song:
+#     def __init__(self, title, artist):
+#         self.title=title
+#         self.artist=artist
+#     def play(self):
+#         print(f"playing {self.title} by {self.artist}")
+# class popsong(song):
+#     def __init__(self, title, artist, genre):
+#         super().__init__(title, artist)
+#         self.genre=genre
+#     def play(self):
+#         print(f"playing {self.title} by {self.artist} (genre)={self.genre}")     
+# class classicsong(song):
+#     def __init__(self, title, artist, composer):
+#         super().__init__(title, artist) 
+#         self.composer=composer
+#     def play(self):
+#         print(f"playing {self.title} by {self.artist} (composer)={self.composer}")        
+        
+        
+        
+from sklearn.datasets import load_iris
+import pandas as pd
+import matplotlib.pyplot as plt
+
+iris=load_iris()
+print(iris)
+df=pd.DataFrame(data=iris.data, columns=iris.feature_names)
+df['target']=iris.target
+df['species']=df['target'].map({0: 'setosa', 1: 'versicolor', 2: 'virginica'}) 
+df.columns= ['sepal_len', 'sepal_wid', 'petal_len', 'petal_wid', 'target', 'species']
+# print(df)
+# filtered_df=df[df["petal_len"]>5]
+# df["is_large_petal"]=df["petal_len"]>5
+# print(df["is_large_petal"].value_counts(normalize=True))
+# plt.rc('font', family='NanumBarunGothic')
+# grouped_means=df.groupby('species')[['sepal_len','petal_len']].mean()
+# plt.figure(figsize=(6, 4))
+# grouped_means['sepal_len'].plot(kind="bar", color='skyblue')
+# plt.title('품종별 평균 sepal length')
+# plt.ylabel('cm')
+# plt.grid(axis="y")
+# plt.tight_layout()
+# plt.show()
+# species_colors={"setosa": 'red', "versicolor": 'green', "virginica": 'blue'}
+# plt.figure(figsize=(6, 4))
+# for species, color in species_colors.items():
+#     subset = df[df['species']==species]
+#     plt.scatter(subset['petal_len'], subset['petal_wid'], color=color, label=species)
+# plt.xlabel('petal_len')
+# plt.ylabel('petal_wid')
+# plt.title('품종별 꽃잎 길이/너비 산점도 (mataplolib)')
+# plt.legend()
+# plt.grid(True)
+# plt.tight_layout(
+# plt.show()
+plt.figure(figsize=(6,4))
+plt.hist(df['sepal_wid'], bins=10, color='orange', edgecolor="black")
+plt.title('sepal_wid')
+plt.xlabel('sepal_wid')
+plt.ylabel('vindosu')
+plt.grid(axis='y')
+plt.tight_layout()
+plt.show()
+
+
+
+        
